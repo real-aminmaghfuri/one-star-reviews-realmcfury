@@ -1,28 +1,20 @@
-// One-Star Reviews of Planet Earth — entry program (Node 22, standard library
-// only). It writes one plain-text line, the funniest 1-star review of Planet
-// Earth, to /output/entry.txt (or $MAKEFUN_OUTPUT_DIR outside the grader).
-//
-// The line (115 characters, ASCII, no trailing newline — the tie-break favours
-// fewer bytes): a review of the planet as a rental, with a clear turn from the
-// stunning views to a landlord who never fixes anything, and the punch is a
-// climate repair ticket open since 1992 (the Rio Earth Summit year).
+// Entry for the One-Star Reviews of Planet Earth bounty (v2): the program
+// writes a single one-star review line to /output/entry.txt. The v2 line
+// flips the review around — the tenant tries to move out, and the planet
+// answers with a review of its own.
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
-
+// One-star review of Planet Earth, v2 (C5 reversal).
 const REVIEW =
-  'One star. Stunning views, but the landlord never fixes anything. My climate repair ticket has been open since 1992.';
+  "One star. Tried to move out and the planet left ME a review: 'Tenant destroyed the climate. Deposit withheld.'";
 
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-
-// The gate: /output/entry.txt is UTF-8 text of 1 to 159 characters, not only
-// white space. Refuse to write an entry the gate would refuse.
+// The gate allows 1-159 characters of non-whitespace text.
 if (REVIEW.length < 1 || REVIEW.length > 159 || REVIEW.trim().length === 0) {
-  console.error(
-    `entry.txt refused: ${REVIEW.length} characters (gate needs 1-159, not only white space)`,
-  );
-  process.exitCode = 1;
-} else {
-  mkdirSync(out, { recursive: true });
-  writeFileSync(join(out, 'entry.txt'), REVIEW, 'utf8');
+  console.error("review fails the 1-159 character gate");
+  process.exit(1);
 }
+
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, "entry.txt"), REVIEW, "utf8");
