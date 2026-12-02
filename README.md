@@ -37,3 +37,11 @@ Against the judge's brief, in order:
 4. **One tight line** — a clear turn, nothing wasted, 115 of 159 characters.
 5. **Fresh angle** — the planet-as-rental with a repair ticket; "since 1992"
    nods to the Rio Earth Summit, and the line still lands on a second read.
+
+## Verification
+
+- The entry text is 115 characters, ASCII, with no trailing newline.
+- The program's output is deterministic: repeated runs produce a
+  byte-identical `entry.txt` (verified by running `main.ts` twice and
+  comparing the outputs).
+- Mika judged the entry SIAP SUBMIT, PLATEAU.
